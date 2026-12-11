@@ -9,19 +9,19 @@ with st.form("iris_form"):
         min_value=0.1,
         value=5.1,
         step=0.1,
-    ),
+    )
     sepal_width = st.number_input(
         "Szerokość działki kielicha (cm)",
         min_value=0.1,
         value=5.1,
         step=0.1,
-    ),
+    )
     petal_length = st.number_input(
         "Długość płatka (cm)",
         min_value=0.1,
         value=5.1,
         step=0.1,
-    ),
+    )
     petal_width = st.number_input(
         "Szerokość płatka (cm)",
         min_value=0.1,
