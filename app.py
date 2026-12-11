@@ -32,15 +32,24 @@ with st.form("iris_form"):
 
     submitted = st.form_submit_button("Rozpoznaj")
 
-if submitted:
-    st.write("Podane wymiary:", sepal_length, sepal_width, petal_length, petal_width)
-
 loaded_pipeline = joblib.load("iris_model.joblib")
 
-values = [sepal_length, sepal_width, petal_length, petal_width]
+import pandas as pd
 
-st.write("Wartości:", values)
-st.write("Typy:", [type(value).__name__ for value in values])
+new_data = pd.DataFrame(
+    [[sepal_length, sepal_width, petal_length, petal_width]],
+    columns=[
+        "sepal length (cm)",
+        "sepal width (cm)",
+        "petal length (cm)",
+        "petal width (cm)",
+    ],
+)
+
+prediction = loaded_pipeline.predict(new_data)[0]
+
+species = ["setosa", "versicolor", "virginica"]
+st.success(f"Rozpoznany gatunek: Iris {species[int(prediction)]}")
 
 
 
