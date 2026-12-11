@@ -32,19 +32,22 @@ with st.form("iris_form"):
 
     submitted = st.form_submit_button("Rozpoznaj")
 
+
 loaded_pipeline = joblib.load("iris_model.joblib")
 
 import pandas as pd
 
-new_data = pd.DataFrame(
-    [[sepal_length, sepal_width, petal_length, petal_width]],
-    columns=[
-        "sepal length (cm)",
-        "sepal width (cm)",
-        "petal length (cm)",
-        "petal width (cm)",
-    ],
-)
+if submitted:
+    new_data = pd.DataFrame(
+        [[sepal_length, sepal_width, petal_length, petal_width]],
+        columns=[
+            "sepal length (cm)",
+            "sepal width (cm)",
+            "petal length (cm)",
+            "petal width (cm)",
+        ],
+    )
+
 
 prediction = loaded_pipeline.predict(new_data)[0]
 
